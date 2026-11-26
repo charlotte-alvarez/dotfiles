@@ -6,7 +6,7 @@
 
     "f" '("Find" . (keymap))
     "ff" '("project - file" . project-find-file)
-    "fF" '("open file right" . find-file)
+    "fF" '("open file right" . ido-find-file)
     "fl" '("open file right" . find-file-other-window)
     "fb" '("bookmarks" . bookmark-jump)
     "fB" '("set bookmark" . bookmark-set)
