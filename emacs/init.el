@@ -149,7 +149,18 @@
     :prefix "C-SPC")
 
   (my/setup-leader-keybindings space-leader-definer 'normal)
-  (my/setup-leader-keybindings space-leader-definer-local 'override))
+  (my/setup-leader-keybindings space-leader-definer-local 'override)
+  (general-define-key
+   :keymaps '(minibuffer-local-completion-map
+              minibuffer-local-must-match-map
+              minibuffer-local-completion-confirm-map)
+   "M-j" #'minibuffer-next-completion
+   "M-k" #'minibuffer-previous-completion)
+  (general-define-key
+   :keymaps '(minibuffer-mode)
+   "M-l" #'ido-next-match
+   "M-h" #'ido-prev-match)
+  )
 
 
 ;; -------- MAGIT --------
