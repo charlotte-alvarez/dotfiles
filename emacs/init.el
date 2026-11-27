@@ -54,8 +54,10 @@
 ;; ********** EDITOR ************
 ;; ---------- EDITOR APPEARANCE -----------
 (global-display-line-numbers-mode 1) ; Disable line numbers in every buffer
+(visual-line-mode t) ; Word wrapping
 (add-to-list 'default-frame-alist
 	     '(font . "JetBrains Mono-16"))
+
 (use-package doom-modeline
   :ensure t
   :init
