@@ -84,6 +84,17 @@
     "g" '("Magit" . (keymap))
     "gg" '("status buffer" . magit-status)
 
+    "o" '("Org" . (keymap))
+    "os" '("store link" . org-store-link)
+    "oa" '("agenda" . org-agenda)
+    "oc" '("capture" . org-capture)
+    "oi" '("Insert" . (keymap))
+    "ois" '("codeblock" . org-insert-structure-template)
+    "oit" '("table" . org-insert-table)
+    "ot" '("todo" . org-todo)
+    "oo" '("open" . org-open-at-point)
+    "oc" '("ctrl-c ctrl-c" . org-ctrl-c-ctrl-c)
+
     ))
 
 (provide 'keybindings)
