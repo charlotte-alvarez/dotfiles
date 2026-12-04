@@ -48,3 +48,5 @@ emacs/transient/
 *.secret
 emacs/gcal.el
 emacs/lisp/gcal.el
+emacs/persist/
+emacs/.org-generic-id-locations
