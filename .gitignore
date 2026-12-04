@@ -45,3 +45,4 @@ emacs/transient/
 !bash/*
 /emacs/auto-save/
 /emacs/tramp
+*.secret
