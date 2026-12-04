@@ -46,3 +46,4 @@ emacs/transient/
 /emacs/auto-save/
 /emacs/tramp
 *.secret
+emacs/gcal.el
