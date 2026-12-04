@@ -47,3 +47,4 @@ emacs/transient/
 /emacs/tramp
 *.secret
 emacs/gcal.el
+emacs/lisp/gcal.el
