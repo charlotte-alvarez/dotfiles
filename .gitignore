@@ -50,3 +50,7 @@ emacs/gcal.el
 emacs/lisp/gcal.el
 emacs/persist/
 emacs/.org-generic-id-locations
+/emacs/.org-id-locations
+/emacs/oauth2-auto.plist
+/emacs/request/
+/emacs/*~
