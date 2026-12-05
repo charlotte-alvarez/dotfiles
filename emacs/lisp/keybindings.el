@@ -14,6 +14,10 @@
     "fr" '("project - regex" . project-find-regexp)
     "ft" '("terminal" . vterm-other-window)
     "fT" '("terminal - send command" . shell-command)
+
+    "q" '("Quit" . (keymap))
+    "qq" '("delete other windows" . delete-other-windows)
+    "qQ" '("quit!!" . save-buffers-kill-terminal)
 	
 
     "b" '("Buffer" . (keymap))
@@ -94,6 +98,7 @@
     "ot" '("todo" . org-todo)
     "oo" '("open" . org-open-at-point)
     "oc" '("ctrl-c ctrl-c" . org-ctrl-c-ctrl-c)
+    "oA" '("agenda file-to-front" . org-agenda-file-to-front)
 
     ))
 
