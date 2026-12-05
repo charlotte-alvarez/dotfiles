@@ -1,5 +1,3 @@
-;; ******** STARTUP ********  -*- lexical-binding: t; -*-
-
 ;; -------- PACKAGE MANAGEMENT ---------
 ;; ******** PACKAGE MANAGEMENT ********
 
@@ -26,9 +24,15 @@
 (setq use-package-always-ensure t)
 
 
+;; -------- Set specific file locations ---------
+(setq diary-file "~/projects/notes/org/diary")
+
+
 ;; -------- splash screen -------
 (setq inhibit-startup-message t) ; Disable startup message
 
+
+;; ------- external scripts -------
 ;; Allow lisp scripts to be loaded
 (add-to-list 'load-path
 	     (expand-file-name "lisp" user-emacs-directory))
@@ -197,19 +201,41 @@
   (add-hook 'vterm-exit-functions 'my-vterm-exit-hook))
 
 
+;; ;; ------ emacs-request -------
+;; (use-package request :ensure t)
+;; 
+;; ;; ------ alert -------
+;; (use-package alert :ensure t)
+;; 
+;; ;; ------ persist --------
+;; (use-package persist :ensure t)
+;; 
+;; ;; ------ aio --------
+;; (use-package aio :ensure t)
 
 
-    (custom-set-variables
-     ;; custom-set-variables was added by Custom.
-     ;; If you edit it by hand, you could mess it up, so be careful.
-     ;; Your init file should contain only one such instance.
-     ;; If there is more than one, they won't work right.
-     '(package-selected-packages
-       '(cyberpunk-theme doom-modeline doom-themes elpy evil-collection
-			 evil-surround general magit solarized-theme vterm)))
-    (custom-set-faces
-     ;; custom-set-faces was added by Custom.
-     ;; If you edit it by hand, you could mess it up, so be careful.
-     ;; Your init file should contain only one such instance.
-     ;; If there is more than one, they won't work right.
-     )
+;; --------- org-gcal ------
+(use-package org-gcal
+  :ensure t
+  :init
+  (require 'gcal)
+  :config
+  (setq plstore-cache-passphrase-for-symmetric-encryption t)
+  (org-gcal-fetch))
+
+
+    
+(custom-set-variables
+ ;; custom-set-variables was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ '(org-agenda-files '("~/projects/notes/org/schedule.org"))
+ '(package-selected-packages nil))
+    
+(custom-set-faces
+ ;; custom-set-faces was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ )

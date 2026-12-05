@@ -1,0 +1,292 @@
+#+TITLE: Emacs Init File
+#+PROPERTY: header-args :tangle "init.el"
+
+
+* Early Functionality
+
+** Package Management
+
+#+begin_src emacs-lisp
+  (require 'package)
+
+  (setq package-archives
+        '(("gnu"    . "https://elpa.gnu.org/packages/")
+          ("nongnu" . "https://elpa.nongnu.org/nongnu/")
+          ("melpa"  . "https://melpa.org/packages/")))
+
+  (package-initialize)
+
+#+end_src
+
+*** Refresh package metadata only when necessary
+#+begin_src emacs-lisp
+  (unless package-archive-contents
+    (package-refresh-contents))
+#+end_src
+
+*** Install use-package
+#+begin_src emacs-lisp
+  (unless (package-installed-p 'use-package)
+    (package-install 'use-package))
+
+  (require 'use-package)
+
+  ;; Automatically install packages declared with :ensure t
+  (setq use-package-always-ensure t)
+#+end_src
+
+* File Locations
+
+** Diary file
+
+#+begin_src emacs-lisp
+  (setq diary-file "~/projects/notes/org/diary")
+#+end_src
+
+** External scripts
+#+begin_src emacs-lisp
+  (add-to-list 'load-path
+  	     (expand-file-name "lisp" user-emacs-directory))
+#+end_src
+
+** Autosave files
+#+begin_src emacs-lisp
+  ;; Store auto-save files in ~/.emacs.d/auto-save/
+  (let ((auto-save-dir (expand-file-name "auto-save/" user-emacs-directory)))
+    (make-directory auto-save-dir t)
+    (setq auto-save-file-name-transforms
+          `((".*" ,auto-save-dir t))))
+#+end_src
+
+*** Disable backups
+
+#+begin_src emacs-lisp
+  (setq make-backup-files nil)
+#+end_src
+
+* Appearance
+
+** Splash screen
+
+#+begin_src emacs-lisp
+  (setq inhibit-startup-message t) ; Disable startup message
+#+end_src
+
+** Window appearance
+#+begin_src emacs-lisp
+  (tool-bar-mode -1) ; Disable toolbar
+  (scroll-bar-mode -1) ; Disable scrollbar
+  (menu-bar-mode -1) ; Disable menu bar
+  (setq visible-bell 1) ; Disable the bell
+#+end_src
+
+** Editor appearance
+
+#+begin_src emacs-lisp
+  (global-display-line-numbers-mode 1) ; Disable line numbers in every buffer
+  (visual-line-mode t) ; Word wrapping
+  (add-to-list 'default-frame-alist
+  	     '(font . "JetBrains Mono-16"))
+#+end_src
+
+** Modeline appearance
+
+#+begin_src emacs-lisp
+  (use-package doom-modeline
+    :ensure t
+    :init
+    (doom-modeline-mode 1)
+    :custom
+    (doom-themes-enable bold t)
+    (doom-themes enable-italic t))
+#+end_src
+
+** Themes
+
+#+begin_src emacs-lisp
+  (use-package solarized-theme :ensure t)
+  (use-package cyberpunk-theme :ensure t)
+  (use-package doom-themes
+    :ensure t
+    :config
+    ;;(load-theme 'doom-molokai t)
+    ;;(load-theme 'doom-badger t)
+    ;;(load-theme 'doom-dark+ t)
+    (load-theme 'doom-1337 t)
+    (doom-themes-visual-bell-config)
+    (doom-themes-neotree-config)
+    (doom-themes-org-config))
+#+end_src
+
+** Nerd icons
+
+#+begin_src emacs-lisp
+  (use-package nerd-icons
+    :ensure t
+    :config
+    (setq nerd-icons-font-family "JetBrainsMono Nerd Font"))
+#+end_src
+
+* Editor interaction
+
+** Scrolling 
+
+#+begin_src emacs-lisp
+  (setq scroll-margin 20) ; 20 lines starts scrolling
+  (setq-default tabl-width 4)
+#+end_src
+
+** Suggestions
+
+*** minibuffer
+
+#+begin_src emacs-lisp
+  (ido-mode t) ; Always display suggestions when in command mode
+#+end_src
+
+*** coding
+
+
+#+begin_src emacs-lisp
+  (use-package company
+    :ensure t
+    :config
+    (global-company-mode)
+    (add-to-list 'company-backends 'company-dabbrev-code) 
+    (add-to-list 'company-backends 'company-yasnippet)
+    (add-to-list 'company-backends 'company-files)
+    )
+#+end_src
+
+** LSP
+
+#+begin_src emacs-lisp
+  (use-package eglot
+    :ensure t
+    :defer t
+    :hook (python-mode . eglot-ensure))
+#+end_src
+
+
+* Keybindings
+
+** Evil
+
+#+begin_src emacs-lisp
+  (use-package evil
+    :ensure t
+    :init ;; tweak evil config before loading it
+    (setq evil-want-keybinding nil) ; This is required for evil-collection
+    (setq evil-want-C-u-scroll t) ; Allows C-u to scroll up
+    (setq evil-shift-width 4)
+
+    :config ;; tweak evil config after loading it
+    (evil-mode 1)
+
+    (use-package evil-surround
+      :ensure t
+      :config (global-evil-surround-mode)))
+
+  (use-package evil-collection
+    :after evil
+    :ensure t
+
+    :config
+    (evil-collection-init))
+#+end_src
+
+** Which-key
+
+#+begin_src emacs-lisp
+  (which-key-mode 1)
+  (setq which-key-idle-delay 0.5)
+#+end_src
+
+** General
+
+This is used for keymapping
+
+I store keybindings in ./keybinding.el
+
+
+#+begin_src emacs-lisp
+  ;; ------ GENERAL ---------
+  (use-package general
+    :ensure t
+    :after evil evil-collection
+
+    :config
+    (require 'keybindings) ;; keybindings in ./keybindings.el
+
+    (general-create-definer space-leader-definer
+      :prefix "SPC")
+
+    (general-create-definer space-leader-definer-local
+      :prefix "C-SPC")
+
+    (my/setup-leader-keybindings space-leader-definer 'normal)
+    (my/setup-leader-keybindings space-leader-definer-local 'override)
+    (general-define-key
+     :keymaps '(minibuffer-local-completion-map
+                minibuffer-local-must-match-map
+                minibuffer-local-completion-confirm-map)
+     "M-j" #'minibuffer-next-completion
+     "M-k" #'minibuffer-previous-completion)
+    (general-define-key
+     :keymaps '(minibuffer-mode)
+     "M-l" #'ido-next-match
+     "M-h" #'ido-prev-match)
+    )
+#+end_src
+
+
+* Source control
+
+#+begin_src emacs-lisp
+  (use-package magit :ensure t)
+#+end_src
+
+
+* Python
+
+** Elpy
+
+#+begin_src emacs-lisp
+  (use-package elpy
+    :ensure t
+    :init
+    (elpy-enable)
+    :config
+    (add-hook 'elpy-mode-hook (lambda ()
+  			      (add-hook 'before-save-hook
+  					'elpy-format-code nil t))))
+#+end_src
+
+* Terminal
+
+** Libvterm
+
+#+begin_src emacs-lisp
+  (use-package vterm
+    :ensure t
+    :config
+    (defun my-vterm-exit-hook (buffer event)
+      (message "Terminal exited with event: %s" event)
+      (delete-window))
+    (add-hook 'vterm-exit-functions 'my-vterm-exit-hook))
+#+end_src
+
+
+* 3rd-party stuff
+
+** Google calendar syncing (org-gcal)
+
+#+begin_src emacs-lisp
+  (use-package org-gcal
+    :ensure t
+    :init
+    (require 'gcal)
+    :config
+    (setq plstore-cache-passphrase-for-symmetric-encryption t)
+    (org-gcal-fetch))
+#+end_src
